@@ -1,0 +1,74 @@
+{
+  "policy_id": "PURGE-DEMO-2026-12",
+  "version": "1.0.0",
+  "jurisdiction": "ZA-POPIA",
+  "owner": "Information Officer (demo organisation)",
+  "rules": [
+    {
+      "id": "R-CANDIDATES",
+      "dataset": "db:candidates",
+      "age_basis": "closed_at",
+      "retain": "12m",
+      "action": "delete",
+      "basis": "POPIA s14(1): recruitment purpose fulfilled; unsuccessful applicants removed 12 months after the requisition closes"
+    },
+    {
+      "id": "R-EMPLOYEES",
+      "dataset": "db:employees",
+      "age_basis": "end_date",
+      "retain": "5y",
+      "action": "delete",
+      "basis": "Employment Equity Act s10: personnel records kept 5 years after the person leaves"
+    },
+    {
+      "id": "R-CARDS",
+      "dataset": "db:payment_cards",
+      "age_basis": "account_closed_at",
+      "retain": "0d",
+      "action": "redact",
+      "redact_columns": ["pan", "cvv", "cardholder_name"],
+      "basis": "PCI DSS v4.0 3.2.1: no PAN retained after the account closes"
+    },
+    {
+      "id": "R-SUBSCRIBERS",
+      "dataset": "db:newsletter_subscribers",
+      "age_basis": "withdrawn_at",
+      "retain": "30d",
+      "action": "delete",
+      "basis": "POPIA s14(1): consent withdrawn; the suppression list is kept in a separate system"
+    },
+    {
+      "id": "R-EXPORTS",
+      "dataset": "files:exports",
+      "age_basis": "mtime",
+      "retain": "90d",
+      "action": "delete",
+      "basis": "POPIA s14(1): a working export of a live table, regenerated on demand"
+    },
+    {
+      "id": "R-BACKUPS",
+      "dataset": "files:backups",
+      "age_basis": "mtime",
+      "retain": "180d",
+      "action": "delete",
+      "basis": "backup rotation policy: 180 days, restores tested quarterly"
+    }
+  ],
+  "protected": [
+    {
+      "dataset": "db:audit_log",
+      "basis": "Companies Act 71 of 2008 s24: records kept for 7 years",
+      "retain": "7y"
+    }
+  ],
+  "holds": [
+    {
+      "id": "H-2026-014",
+      "dataset": "db:candidates",
+      "selector": {"candidate_id": "CAND-1042"},
+      "reason": "Litigation hold: Mokoena v Demo (Pty) Ltd, case 2026/44112",
+      "opened": "2026-11-02",
+      "until": "2027-11-02"
+    }
+  ]
+}
